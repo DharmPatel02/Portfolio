@@ -1,6 +1,6 @@
 "use client";
 
-import { Anchor, Archive, ArrowUpRight, BarChart3, Bot, Bug, ChefHat, Code2, Gavel, Globe, Stethoscope } from "lucide-react";
+import { Anchor, Archive, ArrowUpRight, BarChart3, Bot, Bug, Cat, ChefHat, Code2, FlaskConical, Gavel, Globe, Stethoscope, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
@@ -14,9 +14,12 @@ const isLens = (v: string | null): v is Lens => v === "all" || v === "eng" || v 
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   medguard: Stethoscope,
+  settle: Wallet,
   "vehicle-auction": Gavel,
   anchor: Anchor,
   deathbox: Archive,
+  "homework-arena": FlaskConical,
+  "last-one-awake": Cat,
   "recipe-recommender": ChefHat,
   "rutgers-ai": Bot,
   "pest-classification": Bug,

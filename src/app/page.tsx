@@ -1,10 +1,10 @@
-import { ArrowUpRight, Award, BookOpen, Brain, Cloud, Code2, Database, FileText, GraduationCap, Layout, Mail, Server, SquareTerminal, UserRound } from "lucide-react";
+import { ArrowUpRight, Award, BookOpen, Brain, Cloud, Code2, Database, FileText, GitMerge, GraduationCap, Layout, Mail, Server, SquareTerminal, UserRound } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { container, SideHeading, SplitHeading } from "@/components/headings";
 import { Hero } from "@/components/hero/Hero";
 import { ProjectsSection } from "@/components/work/ProjectsSection";
-import { about, education, experience, facts, profile, publication, recognition, skills } from "@/content/profile";
+import { about, education, experience, facts, openSource, profile, publication, recognition, skills } from "@/content/profile";
 
 const shell = `py-24 ${container}`;
 
@@ -92,6 +92,40 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="open-source" aria-labelledby="open-source-title" className={shell}>
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+          <SideHeading id="open-source-title" title="Open Source" intro="Contributions merged into other people's projects." />
+          <div className="md:col-span-2">
+            {openSource.map((o) => (
+              <article key={o.prUrl} className="group border-b border-line-soft pb-10">
+                <p className="flex items-center gap-2 text-sm font-semibold text-accent-ink">
+                  <GitMerge className="h-4 w-4" aria-hidden="true" />
+                  Merged · {o.date}
+                </p>
+                <h3 className="type-heading mt-3 text-2xl leading-snug transition-colors group-hover:text-accent-ink sm:text-3xl">
+                  <a href={o.repoUrl} target="_blank" rel="noreferrer">
+                    {o.repo}
+                  </a>
+                </h3>
+                <p className="mt-3 text-sm text-muted">{o.about}</p>
+                <p className="mt-4 max-w-2xl text-hull/80">{o.what}</p>
+                <p className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+                  <a
+                    href={o.prUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-tint-strong px-4 py-2 transition-colors hover:bg-accent hover:text-on-accent"
+                  >
+                    View {o.pr}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

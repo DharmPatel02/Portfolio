@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Briefcase, FolderGit2, GraduationCap, Home, Mail, User, Wrench } from "lucide-react";
+import { BookOpen, Briefcase, FolderGit2, GitMerge, GraduationCap, Home, Mail, User, Wrench } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -9,6 +9,7 @@ export const sections = [
   { id: "home", label: "Home", icon: Home },
   { id: "about", label: "About", icon: User },
   { id: "experience", label: "Experience", icon: Briefcase },
+  { id: "open-source", label: "Open Source", icon: GitMerge },
   { id: "projects", label: "Projects", icon: FolderGit2 },
   { id: "skills", label: "Skills", icon: Wrench },
   { id: "education", label: "Education", icon: GraduationCap },

@@ -45,7 +45,7 @@ export const facts = [
 
 export const about = [
   "I'm a Computer Science grad student at Rutgers working where solid software engineering meets machine learning. Before grad school I spent a year as a full-time Software Developer at Wave Visions, building serverless IoT backends on AWS that connected real devices to real users. At Rutgers I teach as a Part-Time Lecturer for 50+ students every semester, which has made me much better at explaining complex ideas simply.",
-  "My work tends to follow one theme: systems that behave well under real-world conditions. That means backends with clean failure handling, APIs with proper timeouts and fallbacks, and models that are calibrated and can abstain when they are unsure instead of guessing confidently.",
+  "My work tends to follow one theme: systems that behave well under real-world conditions. That means backends with clean failure handling, APIs with proper timeouts and fallbacks, and models that are calibrated and can abstain when they are unsure instead of guessing confidently. I also contribute to open source: I've had a bugfix merged into Bloomberg's causal-ts library.",
   "Outside of code, I play chess, make music, and cook.",
 ];
 
@@ -125,7 +125,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Python", "Java", "TypeScript", "JavaScript", "C++", "Go", "SQL"] },
   {
     group: "Backend and systems",
-    items: ["Spring Boot", "FastAPI", "Express.js", "REST APIs", "WebSockets", "asyncio", "Quartz", "JPA", "HikariCP", "Event-driven architecture"],
+    items: ["Spring Boot", "FastAPI", "Express.js", "REST APIs", "WebSockets", "asyncio", "Kafka", "Redis", "Quartz", "JPA", "HikariCP", "Event-driven architecture"],
   },
   {
     group: "Machine learning",
@@ -144,7 +144,19 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Cloud and DevOps",
-    items: ["AWS (Lambda, API Gateway, DynamoDB, IoT Core, S3, EC2)", "Docker", "Nginx", "Render", "Netlify", "Supabase"],
+    items: [
+      "AWS (Lambda, API Gateway, DynamoDB, IoT Core, S3, EC2)",
+      "Docker",
+      "Kubernetes",
+      "Prometheus",
+      "Grafana",
+      "OpenTelemetry",
+      "k6",
+      "Nginx",
+      "Render",
+      "Netlify",
+      "Supabase",
+    ],
   },
   { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Three.js", "Chrome extensions"] },
   { group: "Data and tools", items: ["PostgreSQL", "MongoDB", "DynamoDB", "SQLite", "MQTT", "Git", "Linux"] },
@@ -163,8 +175,22 @@ export const education = [
   },
 ];
 
+// Contributions to other people's repos (project/15). One merged PR: don't inflate it.
+export const openSource = [
+  {
+    repo: "Bloomberg causal-ts",
+    repoUrl: "https://github.com/bloomberg/causal-ts",
+    about: "Python library for causal discovery from time series",
+    what: "Fixed a metric that returned NaN recall, with a warning, when the ground truth had no links. Added three regression tests and a changelog entry; merged by the maintainer.",
+    pr: "PR #211",
+    prUrl: "https://github.com/bloomberg/causal-ts/pull/211",
+    date: "November 2026",
+  },
+];
+
 export const recognition = [
   "Winner, HackHERS 2026 (DeathBox)",
+  "Open-source contributor, Bloomberg causal-ts (merged PR #211)",
   "IEEE ICICT 2024 publication",
   "Microsoft Certified: Azure AI Fundamentals (AI-900)",
   "Microsoft Certified: Azure Fundamentals (AZ-900)",

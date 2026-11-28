@@ -4,6 +4,10 @@
 // - Never link the private stacked-recommender repo (05); it 404s for visitors.
 // - Rutgers trio labels follow the corrected descriptions in files 09 and 10.
 // - Keep caveats and negative results.
+// - Homework Arena (13) and Last One Awake (14) are team builds in forked repos: say
+//   "My part", and don't name the Homework Arena teammate or claim an award.
+// - Settle (12): laptop benchmarks and synthetic fraud data; say so.
+// - causal-ts (15) is Bloomberg's repo: it lives in profile.ts `openSource`, not here.
 // Copy is kept short on purpose: one-line summary, short points, few tags.
 
 export type Kind = "eng" | "ml";
@@ -76,6 +80,29 @@ export const projects: Project[] = [
     detail: "medguard",
   },
   {
+    slug: "settle",
+    title: "Settle",
+    summary: "A payments API that keeps money correct and delivers every event, even when Kafka, Postgres or a service goes down.",
+    when: "2026",
+    context: "Personal project, built solo",
+    kinds: ["eng", "ml"],
+    metrics: [
+      { value: "4/4", label: "outages, no accepted event lost", source: "settle docs/chaos.md" },
+      { value: "+33%", label: "capacity after a profiled fix", source: "settle docs/performance.md" },
+      { value: "0.96", label: "fraud model PR-AUC (synthetic)", source: "settle services/risk-service/models/metrics.json" },
+    ],
+    points: [
+      { kind: "eng", text: "Stopped Kafka, Postgres, the risk service and the webhook workers under load. Every accepted event was still delivered." },
+      { kind: "ml", text: "Fraud model scores each transfer behind a 150 ms timeout and a circuit breaker, with a fallback when it's down." },
+      { kind: "eng", text: "Double-entry ledger, idempotent transfers, and an outbox to Kafka, then signed webhooks with retries." },
+      { kind: "eng", text: "Traced a throughput ceiling to OpenMP thread oversubscription. One setting gave +33%; p95 didn't improve, and that's reported." },
+      { kind: "ml", text: "0.96 PR-AUC against 0.56 for an IsolationForest baseline, with review and decline thresholds set on validation data." },
+    ],
+    tech: ["Python", "FastAPI", "PostgreSQL", "Kafka", "Redis", "Kubernetes"],
+    caveat: "Benchmarks ran on one laptop, and the fraud data is synthetic.",
+    links: [{ label: "Code", href: "https://github.com/DharmPatel02/settle", kind: "code" }],
+  },
+  {
     slug: "vehicle-auction",
     title: "Vehicle Auction Platform",
     summary: "A live auction website with automatic proxy bidding and auctions that open and close on schedule.",
@@ -142,6 +169,56 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "FastAPI", "Next.js", "Gemini", "Solana"],
     links: [{ label: "Code", href: "https://github.com/DharmPatel02/Deathbox", kind: "code" }],
+  },
+  {
+    slug: "homework-arena",
+    title: "Homework Arena",
+    summary: "Snap a physics or chemistry worksheet and play it as a hands-on 3D lab, with an AI coach and code checking every answer.",
+    when: "2026",
+    context: "HackPrinceton project",
+    kinds: ["eng", "ml"],
+    metrics: [
+      { value: "4", label: "Gemini agents", source: "project/13, DEVPOST.md" },
+      { value: "6 s", label: "coach time limit, then code decides", source: "project/13, src/lib/client/api.ts" },
+      { value: "24 h", label: "demo data expiry (TTL)", source: "project/13" },
+    ],
+    points: [
+      { kind: "ml", text: "AI reads and solves the sheet, but code computes every answer and wrong choice, and even catches a wrong answer key." },
+      { kind: "eng", text: "Every AI call has a timeout, retries, schema validation and a backup model. A slow coach falls back to code." },
+      { kind: "eng", text: "Teachers watch answers arrive live on their phone, from one MongoDB aggregation. Offline mode replays real AI output." },
+      { kind: "eng", text: "My part: the AI pipeline, backend, database and teacher view. Hand tracking and the 3D game were my teammate's." },
+    ],
+    tech: ["TypeScript", "Next.js", "Gemini", "MongoDB", "Zod", "Three.js"],
+    caveat: "A weekend hackathon build: the reader and coach weren't measured for accuracy.",
+    links: [
+      { label: "Live", href: "https://spark-lab-zeta.vercel.app", kind: "live" },
+      { label: "Code", href: "https://github.com/DharmPatel02/SparkLab", kind: "code" },
+    ],
+  },
+  {
+    slug: "last-one-awake",
+    title: "Last One Awake",
+    summary: "A 3D browser game: a cat wrecks an apartment at night, and every crash risks waking the owner.",
+    when: "2026",
+    context: "Rutgers Computer Graphics course project, team of 4",
+    kinds: ["eng"],
+    metrics: [
+      { value: "0/100", label: "hits tunnel through (22 without my guard)", source: "project/14, vitest.log" },
+      { value: "5.6×", label: "fewer collision pairs to check", source: "project/14, vitest.log" },
+      { value: "4", label: "person team", source: "project/14" },
+    ],
+    points: [
+      { kind: "eng", text: "My part: the collision layer under cannon-es, written to run headless so it's tested in Node." },
+      { kind: "eng", text: "Grid broadphase finds the same contacts as the naive one from 5.6× fewer candidate pairs at 400 bodies." },
+      { kind: "eng", text: "Swept-sphere guard stops fast-swatted mugs tunneling through thin shelves, without disturbing resting stacks." },
+      { kind: "eng", text: "Raycasts for the owner's line of sight, and mugs and plates that break while keeping their momentum." },
+    ],
+    tech: ["JavaScript", "cannon-es", "Three.js", "Vitest"],
+    caveat: "Team project: the owner AI, rendering, camera and levels were teammates' work.",
+    links: [
+      { label: "Play", href: "https://aivisualproject.vercel.app/harness/play.html", kind: "live" },
+      { label: "Code", href: "https://github.com/DharmPatel02/ai_visual_project", kind: "code" },
+    ],
   },
   {
     slug: "recipe-recommender",

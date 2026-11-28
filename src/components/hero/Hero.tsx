@@ -1,6 +1,6 @@
-import { Brain, Code2, FileText, Mail, Server, SquareTerminal, UserRound } from "lucide-react";
+import { ArrowDown, Brain, Code2, FileText, GitMerge, Mail, Server, SquareTerminal, UserRound } from "lucide-react";
 import { container } from "@/components/headings";
-import { focus, profile } from "@/content/profile";
+import { focus, openSource, profile } from "@/content/profile";
 
 // A short pick from the skills list in content/profile.ts.
 const stack = ["Python", "Java", "TypeScript", "Spring Boot", "FastAPI", "PyTorch", "AWS", "Docker", "React"];
@@ -21,6 +21,20 @@ export function Hero() {
           </h1>
           <p className="mt-8 max-w-lg text-xl leading-relaxed text-hull/85">{profile.headline}</p>
           <p className="mt-4 max-w-lg text-muted">{profile.sub}</p>
+
+          {/* Open source is easy to miss further down, so it's flagged above the fold too. */}
+          {openSource.length > 0 && (
+            <p className="mt-6">
+              <a
+                href="#open-source"
+                className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent-ink transition-colors hover:border-accent"
+              >
+                <GitMerge className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Open-source contributor: merged fix in {openSource[0].repo}</span>
+                <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </p>
+          )}
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
