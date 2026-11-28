@@ -1,6 +1,5 @@
 import { ArrowUpRight, Award, BookOpen, Brain, Cloud, Code2, Database, FileText, GitMerge, GraduationCap, Layout, Mail, Server, SquareTerminal, UserRound } from "lucide-react";
 import Link from "next/link";
-import { Suspense } from "react";
 import { container, SideHeading, SplitHeading } from "@/components/headings";
 import { Hero } from "@/components/hero/Hero";
 import { ProjectsSection } from "@/components/work/ProjectsSection";
@@ -57,9 +56,9 @@ export default function Home() {
                 <span aria-hidden="true" className="absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-full border-2 border-accent bg-deck">
                   <span className="h-2 w-2 rounded-full bg-accent" />
                 </span>
-                <div className="glass-card border-l-4 border-l-accent p-7">
+                <div className={`glass-card border-l-4 border-l-accent ${r.compact ? "px-7 py-5" : "p-7"}`}>
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                    <h3 className="type-heading text-2xl">
+                    <h3 className={`type-heading ${r.compact ? "text-xl" : "text-2xl"}`}>
                       <span className="text-gradient">{r.title}</span>
                     </h3>
                     <p className="flex shrink-0 items-center gap-2 text-sm text-muted">
@@ -71,14 +70,18 @@ export default function Home() {
                     {r.org}
                     {r.place && <span className="font-normal text-muted">, {r.place}</span>}
                   </p>
-                  <ul className="mt-5 flex flex-col gap-2.5 text-[0.95rem] text-hull/80">
-                    {r.points.map((pt) => (
-                      <li key={pt} className="relative pl-4">
-                        <span aria-hidden="true" className="absolute left-0 top-[0.62em] h-1.5 w-1.5 rounded-full bg-accent" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
+                  {r.compact ? (
+                    <p className="mt-2 text-[0.95rem] text-hull/80">{r.points[0]}</p>
+                  ) : (
+                    <ul className="mt-5 flex flex-col gap-2.5 text-[0.95rem] text-hull/80">
+                      {r.points.map((pt) => (
+                        <li key={pt} className="relative pl-4">
+                          <span aria-hidden="true" className="absolute left-0 top-[0.62em] h-1.5 w-1.5 rounded-full bg-accent" />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {r.tech && (
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech used">
                       {r.tech.map((t) => (
@@ -129,9 +132,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Suspense>
-        <ProjectsSection />
-      </Suspense>
+      <ProjectsSection />
 
       <section id="skills" aria-labelledby="skills-title" className={shell}>
         <SplitHeading id="skills-title" lead="Technical" rest="Skills" intro="Tools from my projects, coursework, and a year of full-time work." />
@@ -178,7 +179,7 @@ export default function Home() {
           <div className="glass-card p-7 md:col-span-2">
             <h3 className="flex items-center gap-3 font-semibold">
               <Award className="h-5 w-5 text-accent-ink" aria-hidden="true" />
-              Awards and certifications
+              Awards and recognition
             </h3>
             <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-[0.95rem] text-hull/80 sm:grid-cols-2">
               {recognition.map((r) => (
@@ -233,7 +234,7 @@ export default function Home() {
 
       <section id="contact" aria-labelledby="contact-title" className={`pb-12 pt-24 text-center ${container}`}>
         <div className="mx-auto max-w-4xl">
-          <p className="font-semibold text-accent-ink">{profile.availability}</p>
+          <p className="font-semibold text-accent-ink">Get in touch</p>
           <h2 id="contact-title" className="type-display mt-8 text-[clamp(4.5rem,13vw,10rem)] leading-[0.85]">
             <span className="text-gradient">Let&apos;s</span>
             <br />

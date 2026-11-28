@@ -126,7 +126,7 @@ export function BotNav() {
   };
 
   return (
-    <nav aria-label="Sections" className="pointer-events-none fixed inset-x-0 top-11 z-50 flex justify-center px-3 sm:top-10">
+    <nav aria-label="Sections" className="pointer-events-none fixed inset-x-0 top-9 z-50 flex flex-col items-center px-3 sm:top-10">
       <div
         ref={navRef}
         className="bot-nav pointer-events-auto relative flex items-center gap-0.5 rounded-full border border-line bg-deck/70 p-1.5 nav-shadow backdrop-blur-2xl"
@@ -136,7 +136,7 @@ export function BotNav() {
           aria-hidden="true"
           className="bot-nav-travel absolute inset-y-1.5 left-0 rounded-full bg-accent shadow-lg shadow-accent/30"
         />
-        <span ref={botRef} aria-hidden="true" className="bot-nav-travel pointer-events-none absolute -top-8 left-0 z-20 h-10 w-10">
+        <span ref={botRef} aria-hidden="true" className="bot-nav-travel pointer-events-none absolute -top-6 left-0 z-20 h-7 w-7 md:-top-8 md:h-10 md:w-10">
           <span className="bot-lean block h-full w-full">
             <span className="bot-wiggle block h-full w-full">
               <Bot />
@@ -156,7 +156,7 @@ export function BotNav() {
               href={onHome ? `#${s.id}` : `/#${s.id}`}
               onClick={() => go(i)}
               aria-current={current && onHome ? "location" : undefined}
-              className={`relative z-10 flex items-center rounded-full p-2.5 text-[13px] font-semibold transition-colors duration-300 md:px-3 md:py-2 ${
+              className={`relative z-10 flex items-center rounded-full p-1.5 text-[13px] min-[375px]:p-2.5 font-semibold transition-colors duration-300 md:px-3 md:py-2 ${
                 current ? "text-on-accent" : "text-hull/65 hover:text-hull"
               }`}
             >
@@ -166,6 +166,13 @@ export function BotNav() {
           );
         })}
       </div>
+      {/* Phones show icons only, so name the current section under the bar. */}
+      <span
+        aria-hidden="true"
+        className="mt-1.5 rounded-full border border-line bg-deck/80 px-3 py-0.5 text-[11px] font-semibold text-hull/80 backdrop-blur-2xl md:hidden"
+      >
+        {sections[active].label}
+      </span>
     </nav>
   );
 }

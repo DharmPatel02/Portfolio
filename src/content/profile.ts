@@ -6,7 +6,8 @@ export const profile = {
   role: "Software engineer and ML engineer",
   headline: "I build backend systems and machine learning models that keep working when things go wrong.",
   sub: "M.S. Computer Science at Rutgers, graduating December 2026. Looking for full-time SDE and ML Engineer roles from January 2027.",
-  availability: "Open to full-time roles from January 2027",
+  /** Side-card status line. The start date is said once, in `sub` (and the contact sentence). */
+  availability: "Based in New Brunswick, NJ · open to SDE and ML roles",
   email: "dharmpatel0002@gmail.com",
   linkedin: "https://www.linkedin.com/in/dharmpatel02",
   github: "https://github.com/DharmPatel02",
@@ -58,6 +59,8 @@ export interface Role {
   dates: string;
   points: string[];
   tech?: string[];
+  /** Short roles (the ~2-month internships) render as a slim one-line card. */
+  compact?: boolean;
 }
 
 export const experience: Role[] = [
@@ -90,23 +93,16 @@ export const experience: Role[] = [
     type: "Internship",
     org: "Prolog Infotech",
     dates: "May 2023 – Jun 2023",
-    points: [
-      "Built modular React.js components for an inventory management system and integrated REST APIs to keep frontend views in sync with backend data.",
-      "Implemented JWT-based authentication with role-based access control, securing multi-user workflows across frontend and backend services.",
-      "Developed REST endpoints with Express.js and MongoDB for core CRUD operations, and built role-gated UI views for different permission levels.",
-    ],
-    tech: ["React", "Express.js", "MongoDB", "REST APIs", "JWT"],
+    points: ["Built React components, Express.js and MongoDB REST endpoints, and JWT role-based access for an inventory management system."],
+    compact: true,
   },
   {
     title: "Web Developer Intern",
     type: "Internship",
     org: "Webbrains Technologies",
     dates: "May 2022 – Jun 2022",
-    points: [
-      "Built a responsive React frontend backed by Express.js and MongoDB, implementing full CRUD functionality for core application features.",
-      "Designed reusable UI components to reduce duplicated code and keep the interface consistent across pages.",
-    ],
-    tech: ["React", "Express.js", "MongoDB"],
+    points: ["Built a responsive React frontend with Express.js and MongoDB CRUD, using reusable UI components."],
+    compact: true,
   },
 ];
 
@@ -122,7 +118,7 @@ export const publication = {
 };
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "Java", "TypeScript", "JavaScript", "C++", "Go", "SQL"] },
+  { group: "Languages", items: ["Python", "Java", "TypeScript", "JavaScript", "C++", "SQL"] },
   {
     group: "Backend and systems",
     items: ["Spring Boot", "FastAPI", "Express.js", "REST APIs", "WebSockets", "asyncio", "Kafka", "Redis", "Quartz", "JPA", "HikariCP", "Event-driven architecture"],
@@ -192,6 +188,4 @@ export const recognition = [
   "Winner, HackHERS 2026 (DeathBox)",
   "Open-source contributor, Bloomberg causal-ts (merged PR #211)",
   "IEEE ICICT 2024 publication",
-  "Microsoft Certified: Azure AI Fundamentals (AI-900)",
-  "Microsoft Certified: Azure Fundamentals (AZ-900)",
 ];

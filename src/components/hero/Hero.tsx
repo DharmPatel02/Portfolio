@@ -14,7 +14,7 @@ export function Hero() {
       <div className={`relative grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 ${container}`}>
         <div>
           <p className="font-semibold text-accent-ink">{profile.role}</p>
-          <h1 id="hero-title" className="type-display mt-5 text-[clamp(4.25rem,12vw,8.5rem)]">
+          <h1 id="hero-title" className="type-display mt-5 text-[clamp(3.25rem,9vw,6rem)]">
             <span className="text-gradient">Dharm</span>
             <br />
             <span className="text-hull/55">Patel</span>
@@ -57,7 +57,8 @@ export function Hero() {
               </a>
             )}
           </div>
-          <div className="mt-6 flex gap-5 text-sm font-semibold text-muted">
+          {/* Right padding on phones keeps the links clear of the floating theme button. */}
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 pr-14 text-sm font-semibold text-muted sm:pr-0">
             <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent-ink">
               <Code2 className="h-4 w-4" aria-hidden="true" />
               GitHub

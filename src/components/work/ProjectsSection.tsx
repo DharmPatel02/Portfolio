@@ -2,8 +2,7 @@
 
 import { Anchor, Archive, ArrowUpRight, BarChart3, Bot, Bug, Cat, ChefHat, Code2, FlaskConical, Gavel, Globe, Stethoscope, Wallet } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { container, SplitHeading } from "@/components/headings";
 import { FireDemo } from "@/components/hero/FireDemo";
 import { TiltCard } from "@/components/ui/tilt-card";
@@ -25,20 +24,35 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   "pest-classification": Bug,
 };
 
-export function ProjectsSection() {
-  const params = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const raw = params.get("lens");
-  const lens: Lens = isLens(raw) ? raw : "all";
+// The filter lives in the URL, so a link to ?lens=ml opens the ML projects.
+// It is read from window.location, not useSearchParams, so the static export
+// renders every card ("all") into the HTML: link previews and resume
+// screeners that don't run JavaScript still see the projects.
+const LENS_EVENT = "lenschange";
+const subscribeLens = (onChange: () => void) => {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(LENS_EVENT, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(LENS_EVENT, onChange);
+  };
+};
+const readLens = (): Lens => {
+  const raw = new URLSearchParams(window.location.search).get("lens");
+  return isLens(raw) ? raw : "all";
+};
+const serverLens = (): Lens => "all";
 
-  // The filter lives in the URL, so a link to ?lens=ml opens the ML projects.
+export function ProjectsSection() {
+  const lens = useSyncExternalStore(subscribeLens, readLens, serverLens);
+
   const choose = (next: Lens) => {
-    const q = new URLSearchParams(params.toString());
+    const q = new URLSearchParams(window.location.search);
     if (next === "all") q.delete("lens");
     else q.set("lens", next);
     const qs = q.toString();
-    router.replace(`${pathname}${qs ? `?${qs}` : ""}#projects`, { scroll: false });
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${qs ? `?${qs}` : ""}#projects`);
+    window.dispatchEvent(new Event(LENS_EVENT));
   };
 
   // The wide demo card goes last so the two-column grid stays even.
