@@ -126,7 +126,7 @@ export function BotNav() {
   };
 
   return (
-    <nav aria-label="Sections" className="pointer-events-none fixed inset-x-0 top-9 z-50 flex flex-col items-center px-3 sm:top-10">
+    <nav aria-label="Sections" className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center px-3 md:top-14">
       <div
         ref={navRef}
         className="bot-nav pointer-events-auto relative flex items-center gap-0.5 rounded-full border border-line bg-deck/70 p-1.5 nav-shadow backdrop-blur-2xl"
@@ -136,7 +136,7 @@ export function BotNav() {
           aria-hidden="true"
           className="bot-nav-travel absolute inset-y-1.5 left-0 rounded-full bg-accent shadow-lg shadow-accent/30"
         />
-        <span ref={botRef} aria-hidden="true" className="bot-nav-travel pointer-events-none absolute -top-6 left-0 z-20 h-7 w-7 md:-top-8 md:h-10 md:w-10">
+        <span ref={botRef} aria-hidden="true" className="bot-nav-travel pointer-events-none absolute -top-11 left-0 z-20 hidden h-10 w-10 md:block">
           <span className="bot-lean block h-full w-full">
             <span className="bot-wiggle block h-full w-full">
               <Bot />

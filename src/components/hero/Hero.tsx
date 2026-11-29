@@ -30,7 +30,9 @@ export function Hero() {
                 className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent-ink transition-colors hover:border-accent"
               >
                 <GitMerge className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Open-source contributor: merged fix in {openSource[0].repo}</span>
+                <span>
+                  Open source: merged {openSource[0].pr} in <span className="whitespace-nowrap">{openSource[0].repo}</span>
+                </span>
                 <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </p>
@@ -44,9 +46,6 @@ export function Hero() {
               <Mail className="h-4 w-4" aria-hidden="true" />
               Email me
             </a>
-            <a href="#projects" className="rounded-full border border-line-strong px-7 py-3.5 font-semibold transition-colors hover:border-accent hover:text-accent-ink">
-              See projects
-            </a>
             {profile.resume && (
               <a
                 href={profile.resume}
@@ -56,6 +55,9 @@ export function Hero() {
                 Resume
               </a>
             )}
+            <a href="#projects" className="rounded-full border border-line-strong px-7 py-3.5 font-semibold transition-colors hover:border-accent hover:text-accent-ink">
+              See projects
+            </a>
           </div>
           {/* Right padding on phones keeps the links clear of the floating theme button. */}
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 pr-14 text-sm font-semibold text-muted sm:pr-0">

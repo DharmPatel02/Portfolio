@@ -55,6 +55,29 @@ export const lensLabels: Record<Lens, { full: string; short: string }> = {
 
 export const projects: Project[] = [
   {
+    slug: "settle",
+    title: "Settle",
+    summary: "A payments API that keeps money correct and delivers every event, even when Kafka, Postgres or a service goes down.",
+    when: "2026",
+    context: "Personal project, built solo",
+    kinds: ["eng", "ml"],
+    metrics: [
+      { value: "4/4", label: "outages, no accepted event lost", source: "settle docs/chaos.md" },
+      { value: "+33%", label: "capacity after a profiled fix", source: "settle docs/performance.md" },
+      { value: "0.96", label: "fraud model PR-AUC (synthetic)", source: "settle services/risk-service/models/metrics.json" },
+    ],
+    points: [
+      { kind: "eng", text: "Stopped Kafka, Postgres, the risk service and the webhook workers under load. Every accepted event was still delivered." },
+      { kind: "ml", text: "Fraud model scores each transfer behind a 150 ms timeout and a circuit breaker, with a fallback when it's down." },
+      { kind: "eng", text: "Double-entry ledger, idempotent transfers, and an outbox to Kafka, then signed webhooks with retries." },
+      { kind: "eng", text: "Traced a throughput ceiling to OpenMP thread oversubscription. One setting gave +33%; p95 didn't improve, and that's reported." },
+      { kind: "ml", text: "0.96 PR-AUC against 0.56 for an IsolationForest baseline, with review and decline thresholds set on validation data." },
+    ],
+    tech: ["Python", "FastAPI", "PostgreSQL", "Kafka", "Redis", "Kubernetes"],
+    caveat: "Benchmarks ran on one laptop, and the fraud data is synthetic.",
+    links: [{ label: "Code", href: "https://github.com/DharmPatel02/settle", kind: "code" }],
+  },
+  {
     slug: "medguard",
     title: "MedGuard",
     summary: "Medical question answering that shows how sure it is, and declines to answer when the evidence is weak.",
@@ -80,29 +103,6 @@ export const projects: Project[] = [
     detail: "medguard",
   },
   {
-    slug: "settle",
-    title: "Settle",
-    summary: "A payments API that keeps money correct and delivers every event, even when Kafka, Postgres or a service goes down.",
-    when: "2026",
-    context: "Personal project, built solo",
-    kinds: ["eng", "ml"],
-    metrics: [
-      { value: "4/4", label: "outages, no accepted event lost", source: "settle docs/chaos.md" },
-      { value: "+33%", label: "capacity after a profiled fix", source: "settle docs/performance.md" },
-      { value: "0.96", label: "fraud model PR-AUC (synthetic)", source: "settle services/risk-service/models/metrics.json" },
-    ],
-    points: [
-      { kind: "eng", text: "Stopped Kafka, Postgres, the risk service and the webhook workers under load. Every accepted event was still delivered." },
-      { kind: "ml", text: "Fraud model scores each transfer behind a 150 ms timeout and a circuit breaker, with a fallback when it's down." },
-      { kind: "eng", text: "Double-entry ledger, idempotent transfers, and an outbox to Kafka, then signed webhooks with retries." },
-      { kind: "eng", text: "Traced a throughput ceiling to OpenMP thread oversubscription. One setting gave +33%; p95 didn't improve, and that's reported." },
-      { kind: "ml", text: "0.96 PR-AUC against 0.56 for an IsolationForest baseline, with review and decline thresholds set on validation data." },
-    ],
-    tech: ["Python", "FastAPI", "PostgreSQL", "Kafka", "Redis", "Kubernetes"],
-    caveat: "Benchmarks ran on one laptop, and the fraud data is synthetic.",
-    links: [{ label: "Code", href: "https://github.com/DharmPatel02/settle", kind: "code" }],
-  },
-  {
     slug: "vehicle-auction",
     title: "Vehicle Auction Platform",
     summary: "A live auction website with automatic proxy bidding and auctions that open and close on schedule.",
@@ -111,8 +111,8 @@ export const projects: Project[] = [
     kinds: ["eng"],
     metrics: [
       { value: "41", label: "REST endpoints", source: "fact-check: controllers/" },
-      { value: "79", label: "commits over 10 months", source: "project/03" },
-      { value: "Live", label: "deployed and public", source: "project/03" },
+      { value: "6", label: "sales-report endpoints", source: "project/03, AuctionItemsController" },
+      { value: "Live", label: "since 2025, through 3 hosting changes", source: "project/03 history" },
     ],
     points: [
       { kind: "eng", text: "Second-price proxy bidding: placing a bid, updating the price, and picking the winner happen in one transaction." },
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     metrics: [
       { value: "3", label: "on-device vision models", source: "activity_monitor.py" },
       { value: "5", label: "focus states (HMM)", source: "anchor_hmm.py" },
-      { value: "45", label: "commits, all mine", source: "fact-check: git log" },
+      { value: "6", label: "tools the voice agent can call", source: "project/02" },
     ],
     points: [
       { kind: "ml", text: "The webcam tracks posture, hands, face, and phone use with MediaPipe and YOLOv8n. No video is saved." },
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     metrics: [
       { value: "Winner", label: "HackHERS 2026", source: "portfolio-content.md" },
       { value: "24 h", label: "idea to demo", source: "fact-check: git log" },
-      { value: "4", label: "person team", source: "project/06" },
+      { value: "3", label: "Gemini models in the fallback chain", source: "project/06" },
     ],
     points: [
       { kind: "eng", text: "Every AI call has a timeout, a 3-model Gemini fallback, and mock data, so the demo never stalls." },
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     metrics: [
       { value: "4", label: "Gemini agents", source: "project/13, DEVPOST.md" },
       { value: "6 s", label: "coach time limit, then code decides", source: "project/13, src/lib/client/api.ts" },
-      { value: "24 h", label: "demo data expiry (TTL)", source: "project/13" },
+      { value: "1", label: "MongoDB query powers the live teacher view", source: "project/13 ($facet)" },
     ],
     points: [
       { kind: "ml", text: "AI reads and solves the sheet, but code computes every answer and wrong choice, and even catches a wrong answer key." },
@@ -205,7 +205,7 @@ export const projects: Project[] = [
     metrics: [
       { value: "0/100", label: "hits tunnel through (22 without my guard)", source: "project/14, vitest.log" },
       { value: "5.6×", label: "fewer collision pairs to check", source: "project/14, vitest.log" },
-      { value: "4", label: "person team", source: "project/14" },
+      { value: "56", label: "collision tests passing", source: "project/14, vitest.log" },
     ],
     points: [
       { kind: "eng", text: "My part: the collision layer under cannon-es, written to run headless so it's tested in Node." },

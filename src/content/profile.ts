@@ -5,9 +5,9 @@ export const profile = {
   name: "Dharm Patel",
   role: "Software engineer and ML engineer",
   headline: "I build backend systems and machine learning models that keep working when things go wrong.",
-  sub: "M.S. Computer Science at Rutgers, graduating December 2026. Looking for full-time SDE and ML Engineer roles from January 2027.",
-  /** Side-card status line. The start date is said once, in `sub` (and the contact sentence). */
-  availability: "Based in New Brunswick, NJ · open to SDE and ML roles",
+  sub: "M.S. Computer Science at Rutgers, graduating December 2026. Open to full-time SDE and ML Engineer roles.",
+  /** Side-card status line. The start date is said once, in the contact sentence. */
+  availability: "Based in New Brunswick, NJ",
   email: "dharmpatel0002@gmail.com",
   linkedin: "https://www.linkedin.com/in/dharmpatel02",
   github: "https://github.com/DharmPatel02",

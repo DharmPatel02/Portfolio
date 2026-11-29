@@ -39,7 +39,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className="nav-shadow fixed bottom-4 right-4 z-50 grid h-10 w-10 place-items-center lg:h-11 lg:w-11 rounded-full border border-line bg-deck/70 text-hull backdrop-blur-2xl transition-colors hover:border-accent hover:text-accent-ink lg:bottom-auto lg:right-8 lg:top-10"
+      className="nav-shadow fixed bottom-4 right-4 z-50 grid h-10 w-10 place-items-center lg:h-11 lg:w-11 rounded-full border border-line bg-deck/70 text-hull backdrop-blur-2xl transition-colors hover:border-accent hover:text-accent-ink lg:bottom-auto lg:right-8 lg:top-14"
     >
       {theme === "light" ? <Moon className="h-5 w-5" aria-hidden="true" /> : <Sun className="h-5 w-5" aria-hidden="true" />}
     </button>

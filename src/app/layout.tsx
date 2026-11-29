@@ -66,7 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Link
           href="/#home"
           aria-label="Dharm Patel, back to top"
-          className="nav-shadow fixed left-8 top-10 z-50 hidden h-11 items-center gap-2.5 rounded-full border border-line bg-deck/70 pl-1.5 pr-4 text-sm font-semibold backdrop-blur-2xl transition-colors hover:border-accent xl:flex"
+          className="nav-shadow fixed left-8 top-14 z-50 hidden h-11 items-center gap-2.5 rounded-full border border-line bg-deck/70 pl-1.5 pr-4 text-sm font-semibold backdrop-blur-2xl transition-colors hover:border-accent xl:flex"
         >
           <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-xs font-bold text-on-accent">DP</span>
           Dharm Patel
