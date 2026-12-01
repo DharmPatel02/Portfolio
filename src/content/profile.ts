@@ -110,7 +110,7 @@ export const experience: Role[] = [
 export const publication = {
   title: "Deep Transfer Learning based Light-weight Agricultural Pest Classification Model using Convolutional Neural Networks",
   venue: "IEEE ICICT 2024",
-  authors: "Dharm Patel, Aarya Bhatt, Vatsal Ajmeri, Parth Goel",
+  authors: "Aarya Bhatt, Dharm Patel, Vatsal Ajmeri, Parth Goel",
   summary:
     "Transfer learning with an EfficientNetB5 CNN to classify agricultural pests from images.",
   url: "https://doi.org/10.1109/ICICT60155.2024.10544420" as string | null,
