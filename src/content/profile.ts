@@ -4,7 +4,7 @@
 export const profile = {
   name: "Dharm Patel",
   role: "Software engineer and ML engineer",
-  headline: "I build backend systems and machine learning models that keep working when things go wrong.",
+  headline: "I build backends that stay correct through outages and ML models that abstain when confidence is low.",
   sub: "M.S. Computer Science at Rutgers, graduating December 2026. Open to full-time SDE and ML Engineer roles.",
   /** Side-card status line. The start date is said once, in the contact sentence. */
   availability: "Based in New Brunswick, NJ",
@@ -29,7 +29,7 @@ export const focus = {
   ml: {
     title: "Machine learning",
     items: [
-      "Models that know when not to answer",
+      "Calibrated models that abstain when unsure",
       "Search and retrieval for question answering",
       "Computer vision with MediaPipe and CNNs",
       "Recommender systems",
@@ -45,8 +45,8 @@ export const facts = [
 ] as const;
 
 export const about = [
-  "I'm a Computer Science grad student at Rutgers working where solid software engineering meets machine learning. Before grad school I spent a year as a full-time Software Developer at Wave Visions, building serverless IoT backends on AWS that connected real devices to real users. At Rutgers I teach as a Part-Time Lecturer for 50+ students every semester, which has made me much better at explaining complex ideas simply.",
-  "My work tends to follow one theme: systems that behave well under real-world conditions. That means backends with clean failure handling, APIs with proper timeouts and fallbacks, and models that are calibrated and can abstain when they are unsure instead of guessing confidently. I also contribute to open source: I've had a bugfix merged into Bloomberg's causal-ts library.",
+  "I'm a Computer Science grad student at Rutgers, and I work on backend systems and machine learning. Before grad school, I spent a year as a full-time Software Developer at Wave Visions. I built a serverless IoT backend on AWS that connected physical devices to the cloud over MQTT. At Rutgers, I'm a Part-Time Lecturer. I lead recitations for 50+ students each semester and debug student code in office hours.",
+  "Most of my projects are about handling failure. My backends put timeouts and fallbacks on calls to other services. My ML models are calibrated and abstain when they are unsure instead of guessing. I've also had a bugfix merged into Bloomberg's causal-ts library.",
   "Outside of code, I play chess, make music, and cook.",
 ];
 
@@ -71,7 +71,7 @@ export const experience: Role[] = [
     place: "New Brunswick, NJ",
     dates: "2025 – present",
     points: [
-      "Lead recitations for 50+ students per semester, breaking programming and CS fundamentals into clear, hands-on sessions.",
+      "Lead recitations in programming and CS fundamentals for 50+ students per semester.",
       "Design slide decks and practice material, and hold office hours to debug student code one-on-one.",
     ],
   },
@@ -101,7 +101,7 @@ export const experience: Role[] = [
     type: "Internship",
     org: "Webbrains Technologies",
     dates: "May 2022 – Jun 2022",
-    points: ["Built a responsive React frontend with Express.js and MongoDB CRUD, using reusable UI components."],
+    points: ["Built a responsive React frontend and reusable UI components, with full CRUD over an Express.js and MongoDB backend."],
     compact: true,
   },
 ];
@@ -112,7 +112,7 @@ export const publication = {
   venue: "IEEE ICICT 2024",
   authors: "Dharm Patel, Aarya Bhatt, Vatsal Ajmeri, Parth Goel",
   summary:
-    "Transfer learning with an EfficientNetB5 CNN to classify agricultural pests from images, for faster and more accurate pest identification.",
+    "Transfer learning with an EfficientNetB5 CNN to classify agricultural pests from images.",
   url: "https://doi.org/10.1109/ICICT60155.2024.10544420" as string | null,
   related: "pest-classification",
 };
@@ -177,7 +177,7 @@ export const openSource = [
     repo: "Bloomberg causal-ts",
     repoUrl: "https://github.com/bloomberg/causal-ts",
     about: "Python library for causal discovery from time series",
-    what: "Fixed a metric that returned NaN recall, with a warning, when the ground truth had no links. Added three regression tests and a changelog entry; merged by the maintainer.",
+    what: "Fixed a metric that returned NaN recall, with a warning, when the ground truth had no links. Added three regression tests and a changelog entry. The maintainer merged it.",
     pr: "PR #211",
     prUrl: "https://github.com/bloomberg/causal-ts/pull/211",
     date: "November 2026",
