@@ -47,7 +47,7 @@ export const facts = [
 export const about = [
   "I'm a Computer Science grad student at Rutgers, and I work on backend systems and machine learning. Before grad school, I spent a year as a full-time Software Developer at Wave Visions. I built a serverless IoT backend on AWS that connected physical devices to the cloud over MQTT. At Rutgers, I'm a Part-Time Lecturer. I lead recitations for 50+ students each semester and debug student code in office hours.",
   "Most of my projects are about handling failure. My backends put timeouts and fallbacks on calls to other services. My ML models are calibrated and abstain when they are unsure instead of guessing. I've also had a bugfix merged into Bloomberg's causal-ts library.",
-  "Outside of code, I play chess, make music, and cook.",
+  "Outside of code, I play chess, listen to music, and cook.",
 ];
 
 export interface Role {
